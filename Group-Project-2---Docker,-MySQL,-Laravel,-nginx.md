@@ -87,7 +87,55 @@ Step 8) Copy the .env file that is used by Laravel to define it's environment \
 With this done, you should be able to start it all!
 `docker-compose up -d`
 `docker-compose ps`
+
 ----------------------------------------------
+
+Step 9) use the command `docker-compose exec` to edit the .env file in your mysql db container \
+`docker-compose exec app vi .env` **The DigitalOcean guide says to use nano and this causes errors** \
+Change the following fields; \
+`DB_HOST=db` \
+`DB_DATABASE=laravel` \
+`DB_USERNAME=laraveluser` \
+`DB_PASSWORD=password` \
+
+Now you generate an application key for the Laravel application \
+`docker-compose exec app php artisan key:generate` \
+Cache these newly configured settings \
+`docker-compose exec app php artisan config:cache`
+
+**To test that all of this works, navigate to `http://your_server_ip` in a browser, and you should be greeted with the Laravel homepage
+
+----------------------------------------------
+
+Step 10) Create a user for MySQL database (essentially make a named sudo user)
+`docker-compose exec db bash` \
+This will place you inside your container that has mysql running
+`mysql -u root -p`
+Type in the password you set in your docker-compose.yml for MySQL
+
+Once inside, type
+`show databases;`
+
+You should see the Laravel database. Type the following commands \
+`GRANT ALL PRIVILEGES ON laravel.* TO 'laraveluser'@'%' IDENTIFIED BY 'password'; \
+`FLUSH PRIVILEGES;` \
+`EXIT;` \
+`exit`
+
+----------------------------------------------
+
+Ensure the link between Laravel and MySQL is working properly \
+`docker-compose exec app php artisan migrate` \
+You should be greeted with `Migration table created successfully` \
+
+Test to see that what you just ran was successfully saved in the database \
+`docker-compose exec app php artisan tinker` \
+`>>> \DB::table('migrations')->get();` 
+
+You should get an output that starts with the text \ 
+`Illuminate\support\Collection {#2345` 
+
+If this occurrs, your database and laravel are connected properly.
 
 
 
