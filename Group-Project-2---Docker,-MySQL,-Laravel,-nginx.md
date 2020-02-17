@@ -132,7 +132,7 @@ Test to see that what you just ran was successfully saved in the database \
 `docker-compose exec app php artisan tinker` \
 `>>> \DB::table('migrations')->get();` 
 
-You should get an output that starts with the text \ 
+You should get an output that starts with the text 
 `Illuminate\support\Collection {#2345` 
 
 If this occurrs, your database and laravel are connected properly.
