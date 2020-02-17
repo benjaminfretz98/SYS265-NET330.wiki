@@ -36,8 +36,57 @@ Add the lines `- ./:/var/www` and below that `- ./nginx/conf.d/:/etc/nginx/conf.
 Finally, do a similar thing by adding a `volumes:` section in the `#PHP Service` section of the .yml \
 Add the volumes `- ./:/var/www` and `- ./php/local.ini:/usr/local/etc/php/conf.d/local.ini` 
 
-After doing all of this, your docker-compose.yml should look similar to the one shown directly above step 4 on the Digital Ocean website.
+After doing all of this, your docker-compose.yml should look similar to the one shown directly above step 4 on the Digital Ocean website. \
+https://www.digitalocean.com/community/tutorials/how-to-set-up-laravel-nginx-and-mysql-with-docker-compose
 
+----------------------------------------------
+
+Step 4)
+Create the Dockerfile (The file which instructs docker what to do with all this information in the .yml)
+`nano ~/laravel-app/Dockerfile`
+This is another lengthy config file which is written out clearly underneath **Step 4** on the digitalocean tutorial
+
+----------------------------------------------
+
+Step 5)
+Configure the PHP service to act as a PHP processor for requests that nginx receives. \
+`mkdir ~/laravel-app/php` \
+`nano ~/laravel-app/php/local.ini`
+
+Within this .ini file \
+`upload_max_filesize=40m` \
+`post_max_size=40m`
+
+Save the file
+
+----------------------------------------------
+
+Step 6)
+Configure Nginx \
+`mkdir -p ~/laravel-app/nginx/conf.d` \
+`nano ~/laravel-app/nginx/conf.d/app.conf` \
+Within this app.conf file, you will specify the port among other web server things that nginx will use \
+The whole config file is viewable at the digitalocean link underneath **Step 6**
+
+----------------------------------------------
+
+Step 7)
+Configure MySQL \
+`mkdir ~/laravel-app/mysql` \
+`nano ~/laravel-app/mysql/my.cnf` \
+Within the file add these lines \
+`[mysqld]` \
+`skip-grant-tables` \
+`general_log = 1` \
+`general_log_file = /var/lib/mysql/general.log`
+
+----------------------------------------------
+
+Step 8) Copy the .env file that is used by Laravel to define it's environment \
+`cp .env.example .env` \
+With this done, you should be able to start it all!
+`docker-compose up -d`
+`docker-compose ps`
 ----------------------------------------------
 
 
