@@ -1,8 +1,6 @@
-# Tech Journal / Projects
-
-## Classes
+## Classwork
 * [[SYS265-SP20]]
 
 ***
 
-# Projects
+## Projects
