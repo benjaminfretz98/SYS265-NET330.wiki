@@ -1,7 +1,8 @@
-# Ben's Tech Journal
-## Course Journal
+# Tech Journal / Projects
+
+## Classes
 * [[SYS265-SP20]]
 
 ***
 
-# Topics
+# Projects
